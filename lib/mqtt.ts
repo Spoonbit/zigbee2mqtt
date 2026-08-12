@@ -211,7 +211,11 @@ export default class Mqtt {
         }
 
         const finalOptions = {...this.defaultPublishOptions, ...options};
-        topic = `${finalOptions.baseTopic}/${topic}`;
+        if (finalOptions.baseTopic == "") {
+                topic = `${topic}`;
+        } else {
+                topic = `${finalOptions.baseTopic}/${topic}`;
+        }
 
         if (finalOptions.skipReceive) {
             this.publishedTopics.add(topic);
